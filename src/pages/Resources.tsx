@@ -1,3 +1,4 @@
+import { PhotoTile } from '../components/PhotoTile'
 import MarkdownIt from 'markdown-it'
 import { applications, articles, topics } from '../content/resources'
 import type { Article } from '../content/resources'
@@ -7,11 +8,12 @@ const markdown = new MarkdownIt({ html: false })
 
 export function Insights() {
   return <>
-    <PageIntro label="Resources" title="Technical Insights" intro="Technical notes and research topics in infrastructure data science, forecasting, and model validation." />
+    <PageIntro label="Resources" photo="interchange" title="Technical Insights" intro="Technical notes and research topics in infrastructure data science, forecasting, and model validation." />
     <section className="section"><div className="container">
       {articles.length > 0 ? <><h2>Published Articles</h2><div className="card-grid three">{articles.map(({ title, slug, description }) =>
         <article className="simple-card" key={slug}><h3><a href={`/insights/${slug}`}>{title}</a></h3><p>{description}</p></article>)}</div></> :
-        <><h2>Topics in Development</h2><p>There are no published articles yet.</p><ul className="theme-list">{topics.map((topic) => <li key={topic}>{topic}</li>)}</ul></>}
+        <><h2>Topics in Development</h2><p>There are no published articles yet.</p><div className="photo-grid">{topics.map(({ title, photo }) =>
+          <PhotoTile key={title} title={title} photo={photo} />)}</div></>}
     </div></section>
   </>
 }
@@ -43,8 +45,8 @@ export function Lab() {
     <PageIntro label="Resources" title="Ginkgo AI Lab" intro="Planned analytical tools and artificial intelligence applications for infrastructure decision-making." />
     <section className="section"><div className="container">
       <h2>Planned Applications</h2><p>These tools are in planning and are not available to use.</p>
-      <div className="card-grid three">{applications.map(({ title, summary, status }) =>
-        <article className="simple-card" key={title}><p className="status">{status}</p><h3>{title}</h3><p>{summary}</p></article>)}</div>
+      <div className="photo-grid">{applications.map(({ title, summary, status, photo }) =>
+        <PhotoTile key={title} title={title} label={status} photo={photo}><p>{summary}</p></PhotoTile>)}</div>
       <p className="subsection-heading"><TextLink to="/capabilities#applied-ai">Explore applied AI consulting</TextLink></p>
     </div></section>
   </>

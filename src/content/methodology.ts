@@ -1,8 +1,8 @@
 export const principles = [
-  { title: 'Understand the System Before Modeling the Data.', text: 'Begin with the physical system, its network, its operating environment, and the decision the analysis needs to support.', quote: 'Data is a representation of reality, not a substitute for understanding it.' },
-  { title: 'Safety and Reliability First.', text: 'Evaluate predictions in the context of operating requirements and the consequences of error. Prioritize reliability and responsible decisions when trade-offs arise.', quote: 'Predictive accuracy is necessary, but it is not sufficient.' },
-  { title: 'Assume Failure Is Possible. Prepare for It.', text: 'Test boundary conditions, assess extreme scenarios, quantify uncertainty, and define safeguards and fallback procedures.', quote: 'A trustworthy model is not one that never fails, but one whose limitations are understood and managed.' },
-  { title: 'Lifecycle Thinking and Stewardship.', text: 'Document results, monitor performance, plan for maintenance, and transfer the knowledge necessary to reproduce and update the analysis.', quote: 'Responsibility does not end at deployment.' },
+  { photo: 'port', title: 'Understand the System Before Modeling the Data.', text: 'Begin with the physical system, its network, its operating environment, and the decision the analysis needs to support.', quote: 'Data is a representation of reality, not a substitute for understanding it.' },
+  { photo: 'field', title: 'Safety and Reliability First.', text: 'Evaluate predictions in the context of operating requirements and the consequences of error. Prioritize reliability and responsible decisions when trade-offs arise.', quote: 'Predictive accuracy is necessary, but it is not sufficient.' },
+  { photo: 'winter', title: 'Assume Failure Is Possible. Prepare for It.', text: 'Test boundary conditions, assess extreme scenarios, quantify uncertainty, and define safeguards and fallback procedures.', quote: 'A trustworthy model is not one that never fails, but one whose limitations are understood and managed.' },
+  { photo: 'wind', title: 'Lifecycle Thinking and Stewardship.', text: 'Document results, monitor performance, plan for maintenance, and transfer the knowledge necessary to reproduce and update the analysis.', quote: 'Responsibility does not end at deployment.' },
 ] as const
 
 export const lifecycle = [
@@ -15,9 +15,9 @@ export const lifecycle = [
 ] as const
 
 export const advantages = [
-  { title: 'Deep Infrastructure Domain Expertise', text: 'Experience across rail, electric power delivery, and water planning informs how we recognize shared data challenges while respecting different operating constraints.' },
-  { title: 'Bridging Infrastructure Engineering and Data Science', text: 'We combine engineering knowledge with statistical modeling and machine learning to help engineers, operators, planners, and data scientists interpret results in the context of real system behavior.' },
-  { title: 'Engineering Rigor and Lifecycle Stewardship', text: 'We emphasize data integrity, rigorous validation, interpretability, extreme-event readiness, failure preparedness, and long-term maintainability.' },
+  { photo: 'city', title: 'Deep Infrastructure Domain Expertise', text: 'Experience across rail, electric power delivery, and water planning informs how we recognize shared data challenges while respecting different operating constraints.' },
+  { photo: 'plans', title: 'Bridging Infrastructure Engineering and Data Science', text: 'We combine engineering knowledge with statistical modeling and machine learning to help engineers, operators, planners, and data scientists interpret results in the context of real system behavior.' },
+  { photo: 'field', title: 'Engineering Rigor and Lifecycle Stewardship', text: 'We emphasize data integrity, rigorous validation, interpretability, extreme-event readiness, failure preparedness, and long-term maintainability.' },
 ] as const
 
 export const themes = [
@@ -28,13 +28,16 @@ export const themes = [
 ] as const
 
 export const comparison = [
-  ['System context', 'User interactions and digital transactions', 'Physical assets, flows, and operating constraints'],
-  ['Sources and coverage', 'Events may be captured at high frequency', 'Legacy records, GIS, telemetry, weather, and uneven sampling'],
-  ['Evaluation', 'Predictive performance and product outcomes', 'Predictive performance, engineering plausibility, and risk'],
-  ['Experimentation', 'Online tests may be feasible', 'Live tests may require safeguards or offline alternatives'],
-  ['Extreme conditions', 'Importance varies with the application', 'Rare conditions can govern capacity and reliability'],
-  ['Decision horizon', 'Often tied to current product behavior', 'Operations and planning can span minutes to decades'],
-  ['Lifecycle and failure', 'Release cycles and consequences vary', 'Controlled updates, oversight, and fallback plans may be essential'],
+  {
+    title: 'A digital recommendation',
+    photo: 'night',
+    text: 'An online service can use recent clicks to predict which item a visitor will find relevant. Teams can often test a change with a small group, observe the response, and adjust the model quickly.',
+  },
+  {
+    title: 'A terminal capacity forecast',
+    photo: 'port',
+    text: 'A terminal planner may have sparse records of peak arrivals. Physical handling limits, downstream delays, and the cost of an expansion make offline stress tests, operating limits, and review over time essential.',
+  },
 ] as const
 
 export const metrics = [

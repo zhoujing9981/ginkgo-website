@@ -57,17 +57,6 @@ export function CrossSectorFigure() {
   </figure>
 }
 
-const iconPaths = {
-  gis: 'M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3zM9 4v13m6-10v13',
-  scada: 'M3 4v16h18M4 14h4l3-6 4 8 3-5h3',
-  geocoding: 'M12 13s4-4 4-6a4 4 0 0 0-8 0c0 2 4 6 4 6zM12 7h.01M8 14l-5 3v3h18v-3l-5-3',
-  graph: 'M8 6l8 3m-8-1 1 8m3 2 5-5M7 3a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm12 4a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM9 15a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
-}
-
-export function AnalyticsIcon({ kind }: { kind: keyof typeof iconPaths }) {
-  return <svg className="analytics-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={iconPaths[kind]} fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" /></svg>
-}
-
 const syntheticForecast = [5.4, 5.5, 5.6, 5.5, 5.8, 5.9, 6.4, 6.8, 6.6, 6.2, 5.9, 5.8]
 const syntheticObserved = [5.4, 5.7, 5.4, 5.5, 5.9, 6.0, 7.4, 10.6, 8.4, 6.3, 5.8, 5.6]
 

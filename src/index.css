@@ -27,7 +27,7 @@
   --green-line: #c9d8cf;
   --sans: 'Inter Variable', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --measure: 73rem;
+  --measure: 82.5rem;
   --gutter: clamp(1rem, 4vw, 2.75rem);
   --section: clamp(3.25rem, 7vw, 6rem);
   color-scheme: light;
@@ -42,10 +42,10 @@ body { margin: 0; }
 header, main, footer { min-width: 0; }
 img, svg { max-width: 100%; }
 img { display: block; height: auto; }
-h1, h2, h3, h4 { color: var(--forest); line-height: 1.15; margin: 0; font-weight: 650; }
-h1 { font-size: clamp(2.4rem, 5.4vw, 3.5rem); letter-spacing: -.052em; }
-h2 { font-size: clamp(1.8rem, 3.1vw, 2.25rem); letter-spacing: -.035em; }
-h3 { font-size: clamp(1.15rem, 2vw, 1.35rem); letter-spacing: -.018em; }
+h1, h2, h3, h4 { color: var(--forest); line-height: 1.15; margin: 0; font-weight: 600; }
+h1 { font-size: clamp(2.4rem, 5.4vw, 4rem); letter-spacing: -.052em; }
+h2 { font-size: clamp(1.8rem, 3.5vw, 3rem); letter-spacing: -.035em; }
+h3 { font-size: clamp(1.15rem, 2vw, 1.6rem); letter-spacing: -.018em; }
 h4 { font-size: 1rem; line-height: 1.35; }
 p { margin: 0; }
 p + p { margin-top: .8rem; }
@@ -63,9 +63,8 @@ a:hover { color: var(--forest); }
 .eyebrow {
   margin: 0 0 .95rem;
   color: var(--green);
-  font: 400 .79rem/1.45 var(--mono);
-  letter-spacing: .085em;
-  text-transform: uppercase;
+  font: 600 1rem/1.45 var(--sans);
+  letter-spacing: -.01em;
 }
 .lede { font-size: clamp(1.05rem, 1.8vw, 1.27rem); color: var(--slate); line-height: 1.56; }
 .quiet { color: var(--slate); }

@@ -38,6 +38,8 @@ test('public routes serve distinct, prerendered, indexable documents', async () 
     assert.equal(response.headers.get('x-content-type-options'), 'nosniff')
     const html = await response.text()
     assert.ok(html.includes(`<h1>${heading}</h1>`), path)
+    assert.ok(html.includes('class="tile-image"'), path)
+    assert.doesNotMatch(html, /<table[ >]/)
     assert.ok(html.includes('<meta name="description"'))
     assert.ok(html.includes('<meta property="og:title"'))
     titles.add(html.match(/<title>(.*?)<\/title>/)?.[1])
@@ -47,9 +49,28 @@ test('public routes serve distinct, prerendered, indexable documents', async () 
 
 test('home content and navigation identify the cross-sector experience and core feature', async () => {
   const html = await (await get('/')).text()
+  const main = html.split("<main")[1].split("</main>")[0]
+  assert.equal(main.match(/<section\b/g)?.length, 3)
+  assert.doesNotMatch(main, /Different Networks|Shared Engineering Challenges/)
+  assert.match(main, /decision an engineer has to make/)
+  assert.match(main, /other infrastructure systems/)
+  assert.match(main, /freight terminal/)
   for (const content of ['Railway Networks', 'Electric Power Grids', 'Water Systems', 'GIS &amp; Spatial Analytics', 'SCADA &amp; Operational Data Analytics', 'Geocoding &amp; Spatial Data Integration', 'Graph-Based Machine Learning']) assert.ok(html.includes(content), content)
   assert.ok(html.includes('href="/infrastructure-machine-learning"'))
   assert.ok(html.includes('Synthetic data'))
+})
+
+test('homepage pairs each audience with a question and a working industry anchor', async () => {
+  const home = await (await get('/')).text()
+  const industries = await (await get('/industries')).text()
+  const list = home.split('id="who-we-serve"')[1].split('</section>')[0]
+  const methods = home.split('class="method-links"')[1].split('</nav>')[0]
+  assert.doesNotMatch(methods, /<img/)
+  assert.equal(methods.match(/href="\/infrastructure-machine-learning#/g)?.length, 4)
+  assert.equal(list.match(/<img /g)?.length, 5)
+  const links = [...list.matchAll(/href="\/industries#([a-z-]+)">(?:<div class="tile-image"><img [^>]+><\/div>)?<span class="tile-label">[^<]+<\/span><h3>[^<]+\?/g)]
+  assert.equal(new Set(links.map((match) => match[1])).size, 7)
+  for (const [, id] of links) assert.ok(industries.includes(`id="${id}"`), id)
 })
 
 test('industry anchors, synthetic feature chart, and planned application status are present', async () => {

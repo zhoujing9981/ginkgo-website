@@ -5,7 +5,9 @@ const primary = routes.slice(1, 5)
 const resources = routes.slice(5, 7)
 
 export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
-  return <span className="arrow" aria-hidden="true">{diagonal ? '↗' : '→'}</span>
+  return <svg className="arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+    <path transform={diagonal ? 'rotate(-45 12 12)' : undefined} d="M2 12h19m-8-8 8 8-8 8" stroke="currentColor" strokeWidth="1.7" fill="none" />
+  </svg>
 }
 
 export function ButtonLink({ to, children, secondary = false }: { to: string; children: ReactNode; secondary?: boolean }) {
@@ -52,7 +54,21 @@ export function SiteLayout({ current, children }: { current: string; children: R
           <div><a className="footer-name" href="/">{company.name}</a><p>{company.statement}</p>
             {company.email && <a href={`mailto:${company.email}`}>{company.email}</a>}
           </div>
-          <nav aria-label="Footer navigation">{routes.map(({ path, label }) => <a key={path} href={path}>{label}</a>)}</nav>
+          <nav aria-label="Footer navigation">
+            <div><strong>Industries</strong>
+              <a href="/industries#railway">Railway Networks</a>
+              <a href="/industries#electric-utilities">Electric Power Grids</a>
+              <a href="/industries#water-districts">Water Systems</a>
+              <a href="/industries">All industries</a>
+            </div>
+            <div><strong>Expertise</strong>
+              {routes.slice(2, 5).map(({ path, label }) => <a key={path} href={path}>{label}</a>)}
+              <a href="/capabilities#validation">Model Validation</a>
+            </div>
+            <div><strong>Ginkgo Lab</strong>
+              {[routes[0], ...routes.slice(5)].map(({ path, label }) => <a key={path} href={path}>{label}</a>)}
+            </div>
+          </nav>
         </div>
         <div className="footer-base">© {new Date().getUTCFullYear()} {company.name}</div>
       </div>
@@ -60,13 +76,29 @@ export function SiteLayout({ current, children }: { current: string; children: R
   </>
 }
 
-export function PageIntro({ label, title, intro, children }: { label?: string; title: string; intro: string; children?: ReactNode }) {
+const photographs = {
+  port: 'Container stacks and handling equipment at a freight terminal',
+  city: 'Riverside streets and buildings seen from above',
+  plans: 'Metal components positioned on technical drawings',
+  interchange: 'A highway interchange connecting urban roads',
+}
+
+export function PageIntro({ label, title, intro, photo, children }: {
+  label?: string
+  title: string
+  intro: string
+  photo?: keyof typeof photographs
+  children?: ReactNode
+}) {
   return <section className="page-intro">
-    <div className="container">
-      {label && <p className="eyebrow">{label}</p>}
-      <h1>{title}</h1>
-      <p className="lede">{intro}</p>
-      {children}
+    <div className={photo ? 'container split illustrated-intro' : 'container'}>
+      <div>
+        {label && <p className="eyebrow">{label}</p>}
+        <h1>{title}</h1>
+        <p className="lede">{intro}</p>
+        {children}
+      </div>
+      {photo && <img src={`/images/infrastructure/${photo}.webp`} width="1100" height="760" alt={photographs[photo]} />}
     </div>
   </section>
 }
